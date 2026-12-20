@@ -1,4 +1,4 @@
-<!-- Generated: README.md and assets/ are built by github-profile/ in the portfolio repo (python3 build.py && python3 readme.py). Edit the source there, not this file. -->
+<!-- Built from github-profile/README.template.md in the portfolio repo. The Centurion artwork is shared with projects/centurion.md. -->
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img alt="Full-stack engineer and founder. I build the product. And everything behind it. I turn complex problems into software people use and pay for, from native iOS apps to AI-powered creator tools and the agent tools that help me build them. Under the caption &quot;Real products. Every layer.&quot;: a DeckDrop generation demo for the topic &quot;AI tools for your next idea&quot; with a row of example carousel slides, the Dosely iPhone app's dashboard with demo data, and a card reading &quot;Built with my own tools: Explore the agent infrastructure&quot;." src="assets/hero-light.svg" width="100%"></picture>
 
@@ -12,7 +12,12 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/proof-dark.svg"><img alt="Built. Shipped. Operated. December 2026 snapshot: $160K app revenue, ~150K App Store downloads, 4 iOS apps shipped." src="assets/proof-light.svg" width="100%"></picture>
 
-<br>
+<p align="center">
+  <a href="https://sherif-aboulnasr.github.io/centurion/"><strong>Tour Centurion</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/Sherif-Aboulnasr/crossflow"><strong>Try Crossflow</strong></a> &nbsp; · &nbsp;
+  <a href="#agent-tools-and-guides"><strong>Agent tools and guides</strong></a>
+</p>
+
 <br>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/head-work-dark.svg"><img alt="Selected work. The idea is only the beginning. Different products. Different kinds of challenge. A closer look at the product, the decisions, and the systems underneath." src="assets/head-work-light.svg" width="100%"></picture>
@@ -43,6 +48,27 @@ Schedules, vial inventory, calculations, and reminders in one native app. I buil
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dosely-arch-dark.svg"><img alt="Diagram: A native interface with a local-first data path. Four steps left to right: SwiftUI screens (Daily tasks and inventory), then Repositories (Explicit state ownership), then Local cache (Read without a network wait), then Backend sync (Persistence and account data)." src="assets/dosely-arch-light.svg" width="100%"></picture>
 
 **In production.** A subscription app with camera-assisted vial entry, cycle planning, and a compound library. Dosely accounts for nearly all of the $160K earned across my four iOS apps. Its AI assistant lets people review schedule changes requested by voice before saving them.
+
+</details>
+
+<br>
+<br>
+
+<a href="https://sherif-aboulnasr.github.io/centurion/"><img src="assets/centurion/one-commander.svg" width="100%" alt="Centurion for Mac. One commander. Every operation. Command shows decisions across projects, flanked by Studio and a six-agent terminal grid. Open the interactive tour."></a>
+
+[**Centurion**](projects/centurion.md) is the Mac app I built to run my projects. I can see what needs a decision in [Command](https://sherif-aboulnasr.github.io/centurion/?view=command), set a [release check](https://sherif-aboulnasr.github.io/centurion/?view=schedules) to run every Monday and review work from different agents together in [Studio](https://sherif-aboulnasr.github.io/centurion/?view=studio).
+
+[**Take the interactive tour**](https://sherif-aboulnasr.github.io/centurion/) &nbsp;·&nbsp; [Try 33 picture themes](https://sherif-aboulnasr.github.io/centurion/#themes) &nbsp;·&nbsp; [See the build story](projects/centurion.md)
+
+<details>
+<summary><b>Inside the build</b>&nbsp;&nbsp;How I update Centurion while the agents building it keep working.</summary>
+<br>
+
+Each terminal runs in its own process. When I reopen Centurion after an update, it connects to those same processes. In one restart test, all 16 active terminals reconnected.
+
+The [Canvas](https://sherif-aboulnasr.github.io/centurion/?view=canvas) brings those terminals together. The [UI Library](https://sherif-aboulnasr.github.io/centurion/?view=library) lets me try a component before I ask an agent to use it. In Studio, I can pin a comment to the exact version I reviewed and compare the revision with the original.
+
+Built with Swift, SwiftUI, AppKit and SwiftTerm. [See native Mac screens](https://sherif-aboulnasr.github.io/centurion/#inside).
 
 </details>
 
@@ -80,9 +106,7 @@ Turn a topic, article, or PDF into social slides you can make your own. I built 
 
 <a href="https://github.com/Sherif-Aboulnasr/crossflow"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/crossflow-dark.svg"><img alt="The toolkit. The tools behind the work. Better products start with better tools. This is the infrastructure I built to make agent-assisted engineering more dependable. Crossflow runs three reviews in parallel. Claude Code checks permissions, Codex traces edge cases and Gemini reviews test coverage. When Gemini stops, Crossflow reuses the first two results, reruns Gemini and collects all three reviews." src="assets/crossflow-light.svg" width="100%"></picture></a>
 
-[**Crossflow**](https://github.com/Sherif-Aboulnasr/crossflow) coordinates up to 30 Claude Code, Codex, and Gemini agents per job. I can retry a failed review without repeating the ones that finished.
-
-[**Centurion**](projects/centurion.md) keeps coding agents running when I restart my macOS workspace. All 16 terminal sessions reconnected in a restart test.
+[**Crossflow**](https://github.com/Sherif-Aboulnasr/crossflow) runs Claude Code, Codex and Gemini reviews side by side from the command line. A job can coordinate up to 30 agents. If one review fails, I can retry it without repeating the ones that finished. [Preview a two-agent review](https://github.com/Sherif-Aboulnasr/crossflow/blob/main/examples/review.json).
 
 <details>
 <summary><b>Inside the build</b>&nbsp;&nbsp;The hard part is what happens after something fails.</summary>
@@ -90,29 +114,55 @@ Turn a topic, article, or PDF into social slides you can make your own. I built 
 
 **One diff, three reviews.** Claude Code checks permissions, Codex traces edge cases and Gemini looks for missing tests. If Gemini stops, I can resume its review and collect all three results in one report.
 
-**The challenge.** A long agent run can fail after useful work has already finished. Starting over wastes that work; blindly continuing can reuse results that no longer apply.
+**How recovery works.** Crossflow records each step in an append-only journal. On resume, it checks whether a completed call still matches its inputs before reusing the result. A failed call runs again.
 
-**The decision.** I built an append-only event journal and content-addressed resume cache. Unchanged successful calls can replay their validated results. Failed calls run again.
+**Try it locally.** Run this from a Crossflow checkout with Node 22 or newer to preview the review without starting a model.
 
-**The boundary.** Recovery also means managing process trees, protecting concurrent resume operations, and preserving output during worktree cleanup. When dependent state changes, a fresh run keeps the assumptions explicit.
-
-**Built for my workflow.** JavaScript orchestration, configurable concurrency, schema-validated outputs, and optional worktree isolation.
+```sh
+node run.mjs fleet examples/review.json --dry-run --target .
+```
 
 </details>
 
 <br>
 
+### Agent tools and guides
+
+I built nine tools for working with agents. The [**Agent Engineering Playbook**](https://github.com/Sherif-Aboulnasr/agent-engineering-playbook) shows how I split up a change, review it and hand it off. The [duplicate bookmark example](https://github.com/Sherif-Aboulnasr/agent-engineering-playbook/blob/main/examples/bookmarks.md) explains why I’d hold a release even after the new test passes.
+
+<details>
+<summary><b>What’s still missing?</b>&nbsp;&nbsp;Follow the change from the brief to the handoff.</summary>
+<br>
+
+<a href="https://github.com/Sherif-Aboulnasr/agent-engineering-playbook/blob/main/examples/bookmarks.md"><img src="https://raw.githubusercontent.com/Sherif-Aboulnasr/agent-engineering-playbook/main/docs/overview.svg" width="100%" alt="Planning defines what may change. Independent review checks the diff. The handoff records the evidence and the next action."></a>
+
+Saving the same URL twice should keep the first title. The fix passes that test. But importing bookmarks must still behave exactly as before, and the run stopped before checking it. The next reviewer gets the patch, the original import result and one specific check to finish.
+
+</details>
+
+| Repository | What it helps me do |
+| --- | --- |
+| [Goal Ledger](https://github.com/Sherif-Aboulnasr/goal-ledger) | Claim a task across Git worktrees so two agents don’t start the same job. |
+| [Gate First](https://github.com/Sherif-Aboulnasr/gate-first) | Give an independent reviewer a check that fails before a fix and passes afterward. |
+| [Crossflow](https://github.com/Sherif-Aboulnasr/crossflow) | Run reviewers in parallel and retry just the one that stopped. |
+| [Agents Sync](https://github.com/Sherif-Aboulnasr/agents-sync) | Keep `AGENTS.md` and `CLAUDE.md` linked and flag conflicting instructions. |
+| [Beam Picker](https://github.com/Sherif-Aboulnasr/beam-picker) | Point at an element on localhost and copy a precise change request. |
+| [Codex Statusline](https://github.com/Sherif-Aboulnasr/codex-statusline) | See Git changes, usage limits and Crossflow progress in the current chat. |
+| [Image Handoffs](https://github.com/Sherif-Aboulnasr/image-handoffs) | Turn a brief into an image request and export web sizes while keeping the original. |
+| [Heavy Run](https://github.com/Sherif-Aboulnasr/heavy-run) | Find out why a build, test or render has to wait for CPU, memory or GPU capacity. |
+| [Agent Cleanup](https://github.com/Sherif-Aboulnasr/agent-cleanup) | Find idle build folders and merged worktrees with a read-only audit. |
+
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-beam-dark.svg"><img alt="Beam: Point at an element. Give an agent context." src="assets/tool-beam-light.svg" width="50%"></picture><a href="https://github.com/Sherif-Aboulnasr/agent-memory-vault"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-memory-dark.svg"><img alt="Agent memory: Useful context, across sessions. Links to its GitHub repository." src="assets/tool-memory-light.svg" width="50%"></picture></a><br>
+<a href="https://github.com/Sherif-Aboulnasr/beam-picker"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-beam-dark.svg"><img alt="Beam: Point at an element. Give an agent context." src="assets/tool-beam-light.svg" width="50%"></picture></a><a href="https://github.com/Sherif-Aboulnasr/agent-memory-vault"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-memory-dark.svg"><img alt="Agent memory: Useful context, across sessions. Links to its GitHub repository." src="assets/tool-memory-light.svg" width="50%"></picture></a><br>
 <a href="https://github.com/Sherif-Aboulnasr/Agent-Screen-Capture-MCP"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-capture-dark.svg"><img alt="Screen-capture MCP: A visual feedback loop for agents. Links to its GitHub repository." src="assets/tool-capture-light.svg" width="50%"></picture></a><a href="https://github.com/Sherif-Aboulnasr/voicetotext"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-voice-dark.svg"><img alt="VoiceToText: Offline dictation, one hotkey away. Links to its GitHub repository." src="assets/tool-voice-light.svg" width="50%"></picture></a><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-handoffs-dark.svg"><img alt="Image handoffs: From a written brief to ready-to-use assets." src="assets/tool-handoffs-light.svg" width="50%"></picture><a href="https://github.com/Sherif-Aboulnasr?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-repos-dark.svg"><img alt="Public repositories: github.com/Sherif-Aboulnasr. Links to the repositories tab." src="assets/tool-repos-light.svg" width="50%"></picture></a>
+<a href="https://github.com/Sherif-Aboulnasr/image-handoffs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-handoffs-dark.svg"><img alt="Image handoffs: From a written brief to ready-to-use assets." src="assets/tool-handoffs-light.svg" width="50%"></picture></a><a href="https://github.com/Sherif-Aboulnasr?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-repos-dark.svg"><img alt="Public repositories: github.com/Sherif-Aboulnasr. Links to the repositories tab." src="assets/tool-repos-light.svg" width="50%"></picture></a>
 </p>
 
 <details>
 <summary><b>What each tool does</b></summary>
 <br>
 
-**Beam.** A browser extension and local bridge that connect a selected UI element to a coding session in the right repository. The dev-server port identifies the project directory.
+**[Beam Picker](https://github.com/Sherif-Aboulnasr/beam-picker).** Select an element on a local page and copy a CSS locator and change request into a coding session.
 
 **Agent memory.** Persistent memory built around linked knowledge graphs, automated regrouping, and two-layer recall, so project context can outlast an individual agent session. [Repository](https://github.com/Sherif-Aboulnasr/agent-memory-vault)
 
@@ -120,7 +170,7 @@ Turn a topic, article, or PDF into social slides you can make your own. I built 
 
 **VoiceToText.** Push-to-talk dictation for macOS using local Whisper.cpp transcription. Hold a hotkey, speak, release, and the text is pasted into the focused application. [Repository](https://github.com/Sherif-Aboulnasr/voicetotext)
 
-**Image handoffs.** Self-contained Markdown briefs coordinate image generation across background agents. Original assets stay separate from the compressed copies shipped in a project.
+**[Image Handoffs](https://github.com/Sherif-Aboulnasr/image-handoffs).** Turn a Markdown brief into a request for an image provider. Preserve the original PNG and export separate sizes for the web.
 
 </details>
 
