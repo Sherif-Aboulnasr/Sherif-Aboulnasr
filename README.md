@@ -78,9 +78,9 @@ Turn a topic, article, or PDF into social slides you can make your own. I built 
 <br>
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/codexflow-dark.svg"><img alt="The toolkit. The tools behind the work. Better products start with better tools. This is the infrastructure I built to make agent-assisted engineering more dependable. Agent orchestration: Cross Flow. Parallel work that survives interruption. A workflow engine for coordinating CLI agents, validating their output, and picking up where a run left off. An illustrative walkthrough titled 'A code review, orchestrated' shows a Review workflow that branches into three review tasks: Concurrency &amp; resume, Child processes, and CLI &amp; rendering. It cycles through five steps. Queue: all three queued. Run: all three running in parallel. Interrupt: two complete, CLI rendering interrupted. Resume: the two completed reviews are reused from cache and only CLI rendering runs again. Collect: all three results, two cached and one complete. Plain Node.js. Zero npm dependencies. Based on a real review workflow; states are illustrative." src="assets/codexflow-light.svg" width="100%"></picture>
+<a href="https://github.com/Sherif-Aboulnasr/crossflow"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/crossflow-dark.svg"><img alt="The toolkit. The tools behind the work. Better products start with better tools. This is the infrastructure I built to make agent-assisted engineering more dependable. Crossflow runs three reviews in parallel. Claude Code checks permissions, Codex traces edge cases and Gemini reviews test coverage. When Gemini stops, Crossflow reuses the first two results, reruns Gemini and collects all three reviews." src="assets/crossflow-light.svg" width="100%"></picture></a>
 
-[**Cross Flow**](projects/cross-flow.md) coordinates up to 30 Claude Code, Codex, and Gemini agents per job. I can retry a failed review without repeating the ones that finished.
+[**Crossflow**](https://github.com/Sherif-Aboulnasr/crossflow) coordinates up to 30 Claude Code, Codex, and Gemini agents per job. I can retry a failed review without repeating the ones that finished. [Design notes](projects/cross-flow.md)
 
 [**Centurion**](projects/centurion.md) keeps coding agents running when I restart my macOS workspace. All 16 terminal sessions reconnected in a restart test.
 
@@ -88,13 +88,7 @@ Turn a topic, article, or PDF into social slides you can make your own. I built 
 <summary><b>Inside the build</b>&nbsp;&nbsp;The hard part is what happens after something fails.</summary>
 <br>
 
-**A code review, orchestrated.**
-
-1. **Queue three independent reviews.** This example queues reviews of concurrency and resume behavior, child processes, and CLI rendering. Each task has its own scope.
-2. **Run the reviews in parallel.** The three independent tasks are running. The workflow coordinates their work and collects each result as it finishes.
-3. **One task is interrupted.** Two reviews have completed. The CLI rendering review fails in this example, leaving that task unfinished while the completed results remain available.
-4. **Resume the unfinished task.** The completed reviews are reused from cache. Only the unfinished CLI rendering review runs again.
-5. **Collect all three results.** The remaining review completes. The workflow now has all three outputs, including the two results retained from the earlier run.
+**One diff, three reviews.** Claude Code checks permissions, Codex traces edge cases and Gemini looks for missing tests. If Gemini stops, I can resume its review and collect all three results in one report.
 
 **The challenge.** A long agent run can fail after useful work has already finished. Starting over wastes that work; blindly continuing can reuse results that no longer apply.
 

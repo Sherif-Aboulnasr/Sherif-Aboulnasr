@@ -1,8 +1,8 @@
-# Cross Flow
+# [Crossflow](https://github.com/Sherif-Aboulnasr/crossflow)
 
 **A Node.js CLI for coordinating Claude Code, Codex, and Gemini** · [Sherif Aboulnasr](https://github.com/Sherif-Aboulnasr)
 
-I built Cross Flow so I could give one coding agent a task and ask another model to review the result. The tricky part was deciding what to do when a few tasks failed and the rest had already finished.
+I built Crossflow so I could give one coding agent a task and ask another model to review the result. The tricky part was deciding what to do when a few tasks failed and the rest had already finished.
 
 A single job can coordinate **up to 30 agents**. I use three mechanisms to keep the work manageable.
 
