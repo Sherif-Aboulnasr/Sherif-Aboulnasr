@@ -20,4 +20,4 @@ In a restart test, **all 16 active terminal sessions reconnected**.
 
 A running terminal preserves the process. I also added persistent handoffs so I could leave the next agent a record of what changed and what still needed attention. For example, I can pass along which tests failed and which part of a change needs review.
 
-[Cross Flow · Coordinating work across coding agents](cross-flow.md)
+[Cross Flow · Source code on GitHub](https://github.com/Sherif-Aboulnasr/crossflow)
