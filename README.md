@@ -19,7 +19,7 @@
 
 <br>
 
-<a href="https://apps.apple.com/us/app/dosely-peptide-tracker/id6759814549"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dosely-dark.svg"><img alt="Dosely, native iOS. Complex routines. A calmer daily ritual. 100K+ downloads, $130K+ revenue. Built with SwiftUI, Supabase and RevenueCat. An iPhone shows the app with demo data, cycling through three screens named by a control below it: Today, the daily dashboard with doses due and an active protocol (A clear starting point for the day); Inventory, the My Fridge view of vials and amounts left (Inventory that stays connected to the routine); and Protocols, the stack view with a concentration chart and compounds (The detail behind an active protocol)." src="assets/dosely-light.svg" width="100%"></picture></a>
+<a href="https://apps.apple.com/us/app/dosely-peptide-tracker/id6759814549"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dosely-dark.svg"><img alt="Dosely, native iOS. Complex routines. A calmer daily ritual. Voice scheduling and camera-assisted vial entry. Built with SwiftUI, Supabase and RevenueCat. An iPhone shows the app with demo data, cycling through three screens named by a control below it: Today, the daily dashboard with doses due and an active protocol (A clear starting point for the day); Inventory, the My Fridge view of vials and amounts left (Inventory that stays connected to the routine); and Protocols, the stack view with a concentration chart and compounds (The detail behind an active protocol)." src="assets/dosely-light.svg" width="100%"></picture></a>
 
 Schedules, vial inventory, calculations, and reminders in one native app. I built the SwiftUI experience and the systems behind it, with a cache-first architecture that keeps the daily workflow close at hand.
 
@@ -42,7 +42,7 @@ Schedules, vial inventory, calculations, and reminders in one native app. I buil
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dosely-arch-dark.svg"><img alt="Diagram: A native interface with a local-first data path. Four steps left to right: SwiftUI screens (Daily tasks and inventory), then Repositories (Explicit state ownership), then Local cache (Read without a network wait), then Backend sync (Persistence and account data)." src="assets/dosely-arch-light.svg" width="100%"></picture>
 
-**In production.** A subscription app with camera-assisted vial entry, cycle planning, and a compound library. By October 2026, Dosely had passed 100K downloads and $130K in revenue. It accounts for nearly all of the $160K earned across my four iOS apps. Its AI assistant lets people review schedule changes requested by voice before saving them.
+**In production.** A subscription app with camera-assisted vial entry, cycle planning, and a compound library. Dosely accounts for nearly all of the $160K earned across my four iOS apps. Its AI assistant lets people review schedule changes requested by voice before saving them.
 
 </details>
 
