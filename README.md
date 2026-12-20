@@ -10,7 +10,7 @@
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/proof-dark.svg"><img alt="Built. Shipped. Operated. October 2026 snapshot: $130K+ app revenue, 100K+ App Store downloads, 4 iOS apps shipped." src="assets/proof-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/proof-dark.svg"><img alt="Built. Shipped. Operated. December 2026 snapshot: $160K app revenue, ~150K App Store downloads, 4 iOS apps shipped." src="assets/proof-light.svg" width="100%"></picture>
 
 <br>
 <br>
@@ -42,7 +42,7 @@ Schedules, vial inventory, calculations, and reminders in one native app. I buil
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dosely-arch-dark.svg"><img alt="Diagram: A native interface with a local-first data path. Four steps left to right: SwiftUI screens (Daily tasks and inventory), then Repositories (Explicit state ownership), then Local cache (Read without a network wait), then Backend sync (Persistence and account data)." src="assets/dosely-arch-light.svg" width="100%"></picture>
 
-**In production.** A subscription app with camera-assisted vial entry, cycle planning, and a compound library. The October 2026 portfolio snapshot records 100K+ downloads and $130K+ revenue.
+**In production.** A subscription app with camera-assisted vial entry, cycle planning, and a compound library. By October 2026, Dosely had passed 100K downloads and $130K in revenue. It accounts for nearly all of the $160K earned across my four iOS apps. Its AI assistant lets people review schedule changes requested by voice before saving them.
 
 </details>
 
@@ -78,7 +78,11 @@ Turn a topic, article, or PDF into social slides you can make your own. I built 
 <br>
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/codexflow-dark.svg"><img alt="The toolkit. The tools behind the work. Better products start with better tools. This is the infrastructure I built to make agent-assisted engineering more dependable. Agent orchestration: codex-flow. Parallel work that survives interruption. A workflow engine for coordinating CLI agents, validating their output, and picking up where a run left off. An illustrative walkthrough titled 'A code review, orchestrated' shows a Review workflow that branches into three review tasks: Concurrency &amp; resume, Child processes, and CLI &amp; rendering. It cycles through five steps. Queue: all three queued. Run: all three running in parallel. Interrupt: two complete, CLI rendering interrupted. Resume: the two completed reviews are reused from cache and only CLI rendering runs again. Collect: all three results, two cached and one complete. Plain Node.js. Zero npm dependencies. Based on a real review workflow; states are illustrative." src="assets/codexflow-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/codexflow-dark.svg"><img alt="The toolkit. The tools behind the work. Better products start with better tools. This is the infrastructure I built to make agent-assisted engineering more dependable. Agent orchestration: Cross Flow. Parallel work that survives interruption. A workflow engine for coordinating CLI agents, validating their output, and picking up where a run left off. An illustrative walkthrough titled 'A code review, orchestrated' shows a Review workflow that branches into three review tasks: Concurrency &amp; resume, Child processes, and CLI &amp; rendering. It cycles through five steps. Queue: all three queued. Run: all three running in parallel. Interrupt: two complete, CLI rendering interrupted. Resume: the two completed reviews are reused from cache and only CLI rendering runs again. Collect: all three results, two cached and one complete. Plain Node.js. Zero npm dependencies. Based on a real review workflow; states are illustrative." src="assets/codexflow-light.svg" width="100%"></picture>
+
+[**Cross Flow**](projects/cross-flow.md) coordinates up to 30 Claude Code, Codex, and Gemini agents per job. I can retry a failed review without repeating the ones that finished.
+
+[**Centurion**](projects/centurion.md) keeps coding agents running when I restart my macOS workspace. All 16 terminal sessions reconnected in a restart test.
 
 <details>
 <summary><b>Inside the build</b>&nbsp;&nbsp;The hard part is what happens after something fails.</summary>
