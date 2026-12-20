@@ -80,7 +80,7 @@ Turn a topic, article, or PDF into social slides you can make your own. I built 
 
 <a href="https://github.com/Sherif-Aboulnasr/crossflow"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/crossflow-dark.svg"><img alt="The toolkit. The tools behind the work. Better products start with better tools. This is the infrastructure I built to make agent-assisted engineering more dependable. Crossflow runs three reviews in parallel. Claude Code checks permissions, Codex traces edge cases and Gemini reviews test coverage. When Gemini stops, Crossflow reuses the first two results, reruns Gemini and collects all three reviews." src="assets/crossflow-light.svg" width="100%"></picture></a>
 
-[**Crossflow**](https://github.com/Sherif-Aboulnasr/crossflow) coordinates up to 30 Claude Code, Codex, and Gemini agents per job. I can retry a failed review without repeating the ones that finished. [Design notes](projects/cross-flow.md)
+[**Crossflow**](https://github.com/Sherif-Aboulnasr/crossflow) coordinates up to 30 Claude Code, Codex, and Gemini agents per job. I can retry a failed review without repeating the ones that finished.
 
 [**Centurion**](projects/centurion.md) keeps coding agents running when I restart my macOS workspace. All 16 terminal sessions reconnected in a restart test.
 
