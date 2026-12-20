@@ -106,7 +106,7 @@ Turn a topic, article, or PDF into social slides you can make your own. I built 
 
 <a href="https://github.com/Sherif-Aboulnasr/crossflow"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/crossflow-dark.svg"><img alt="The toolkit. The tools behind the work. Better products start with better tools. This is the infrastructure I built to make agent-assisted engineering more dependable. Crossflow runs three reviews in parallel. Claude Code checks permissions, Codex traces edge cases and Gemini reviews test coverage. When Gemini stops, Crossflow reuses the first two results, reruns Gemini and collects all three reviews." src="assets/crossflow-light.svg" width="100%"></picture></a>
 
-[**Crossflow**](https://github.com/Sherif-Aboulnasr/crossflow) runs Claude Code, Codex and Gemini reviews side by side from the command line. A job can coordinate up to 30 agents. If one review fails, I can retry it without repeating the ones that finished. [Preview a two-agent review](https://github.com/Sherif-Aboulnasr/crossflow/blob/main/examples/review.json).
+[**Crossflow**](https://github.com/Sherif-Aboulnasr/crossflow) runs Claude Code, Codex and Gemini reviews side by side from the command line. A job can coordinate up to 30 agents. If one review fails, I can retry it without repeating the ones that finished. [Preview a two-agent review](https://github.com/Sherif-Aboulnasr/crossflow#try-a-review-without-starting-any-models).
 
 <details>
 <summary><b>Inside the build</b>&nbsp;&nbsp;The hard part is what happens after something fails.</summary>
